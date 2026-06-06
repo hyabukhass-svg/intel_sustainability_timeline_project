@@ -1,0 +1,258 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f7fb;
+  color: #222;
+  line-height: 1.6;
+}
+
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 10px;
+  background: #ffffff;
+  color: #003b70;
+  padding: 10px 14px;
+  border: 2px solid #003b70;
+  border-radius: 6px;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  top: 10px;
+}
+
+.hero {
+  background: linear-gradient(135deg, #0071c5, #003b70);
+  padding: 30px 20px 80px;
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: bold;
+  letter-spacing: -1px;
+}
+
+.language-control {
+  background: rgba(255, 255, 255, 0.14);
+  padding: 10px 14px;
+  border-radius: 10px;
+}
+
+.hero h1 {
+  text-transform: uppercase;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.line {
+  width: 90px;
+  height: 4px;
+  background-color: #7ee7ff;
+  margin: 18px auto;
+  border-radius: 10px;
+}
+
+.hero p,
+.intro p,
+.section-intro {
+  max-width: 760px;
+}
+
+h2,
+h3,
+.timeline-card h3,
+.reflection-card h3 {
+  color: #003b70;
+}
+
+.timeline-wrapper {
+  overflow-x: auto;
+  padding: 25px 10px;
+  scroll-snap-type: x mandatory;
+}
+
+.timeline {
+  display: flex;
+  gap: 25px;
+  min-width: max-content;
+}
+
+.timeline-card {
+  background: #ffffff;
+  width: 270px;
+  min-height: 430px;
+  padding: 18px;
+  border-radius: 14px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+  scroll-snap-align: start;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timeline-card:hover,
+.timeline-card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(0, 75, 141, 0.28);
+}
+
+.timeline-card img {
+  width: 100%;
+  height: 145px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.timeline-card h3 {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.timeline-card h4 {
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.short {
+  color: #333;
+  font-size: 0.96rem;
+}
+
+.details {
+  color: #003b70;
+  font-size: 0.94rem;
+  margin-top: 12px;
+}
+
+.scroll-note {
+  margin: 20px auto 45px;
+  color: #333;
+}
+
+.impact-section {
+  background: #e8f3fb;
+}
+
+.feature-card,
+.newsletter-card,
+.reflection-card {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.feature-card {
+  padding: 28px 22px;
+  border-top: 6px solid #0071c5;
+}
+
+.feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #003b70;
+  color: #ffffff;
+  font-size: 2rem;
+  margin-bottom: 18px;
+}
+
+.btn-primary {
+  background-color: #005a9c;
+  border-color: #005a9c;
+  font-weight: 700;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: #003b70;
+  border-color: #003b70;
+}
+
+.newsletter-card {
+  padding: 30px;
+  border-left: 6px solid #0071c5;
+}
+
+.form-status {
+  font-weight: 700;
+  color: #003b70;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus,
+.accordion-button:focus,
+.btn:focus {
+  box-shadow: 0 0 0 0.25rem rgba(0, 90, 156, 0.35);
+  border-color: #005a9c;
+}
+
+.reflection-card {
+  padding: 22px;
+  border-left: 6px solid #0071c5;
+  margin-bottom: 18px;
+}
+
+.site-footer {
+  background: #003b70;
+}
+
+/* RTL Arabic layout support */
+html[dir="rtl"] body {
+  text-align: right;
+}
+
+html[dir="rtl"] .newsletter-card,
+html[dir="rtl"] .reflection-card {
+  border-left: 0;
+  border-right: 6px solid #0071c5;
+}
+
+html[dir="rtl"] .timeline {
+  flex-direction: row-reverse;
+}
+
+html[dir="rtl"] .accordion-button::after {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .hero {
+    padding-bottom: 60px;
+  }
+
+  .timeline-wrapper {
+    overflow-x: visible;
+  }
+
+  .timeline,
+  html[dir="rtl"] .timeline {
+    min-width: 100%;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .timeline-card {
+    width: 100%;
+    min-height: auto;
+  }
+
+  .timeline-card:hover,
+  .timeline-card:focus-within {
+    transform: none;
+  }
+
+  .newsletter-card {
+    padding: 24px 18px;
+  }
+}
